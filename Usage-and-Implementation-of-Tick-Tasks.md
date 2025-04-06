@@ -2,7 +2,7 @@
 
 This section outlines how to register, manage, and unregister tick-based tasks using **Scheduled Task Dispatcher API**. The system allows precise control over both **client-side** and **server-side** tasks executed during various tick phases.
 
-## 🔁 Tick Phases
+## Tick Phases
 
 The API provides two enums to represent key points in the game loop:
 
@@ -24,7 +24,7 @@ Each event phase maintains two task lists:
 
 ---
 
-## ✅ Registering Tick Tasks
+## Registering Tick Tasks
 
 ### Client Tasks
 
@@ -74,7 +74,7 @@ ServerEvents.registerAt(ServerEvents.END_SERVER_WORLD_TICK, task);
 
 ---
 
-## ❌ Unregistering Tasks
+## Unregistering Tasks
 
 You can remove a task from a phase manually:
 
@@ -88,7 +88,7 @@ To automatically clean up completed tasks, the mod runs:
 ```java
 ClientEvents.unregisterCompletedTasks();
 ```
-## ⚠️ Task Limits
+## Task Limits
 
 Each phase enforces a **maximum of 30 tasks** (immediate + delayed). When this limit is exceeded, the dispatcher logs an error and refuses to register new tasks for that phase.
 
@@ -96,6 +96,6 @@ Each phase enforces a **maximum of 30 tasks** (immediate + delayed). When this l
 Max tasks reached for END_CLIENT_TICK. Task not registered.
 ```
 
-## 🎯 Best Practices
+## Best Practices
 - Avoid long-running or expensive operations per tick.
 - Use delay wisely for performance-heavy effects.
